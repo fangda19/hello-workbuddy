@@ -39,6 +39,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 16px 18px;
@@ -68,6 +69,15 @@
     font-size: 13px;
     color: var(--muted);
   }
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+  footer a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
 </style>
 </head>
 <body>
@@ -78,15 +88,22 @@
   <div class="counter">
     <span class="num" id="count">0</span>
     <button id="inc">点我加一</button>
+    <button id="reset">清零</button>
   </div>
 
-  <footer>Powered by WorkBuddy</footer>
+  <footer>
+    Powered by <a href="https://github.com/fangda19/hello-workbuddy">WorkBuddy</a>
+  </footer>
 </main>
 <script>
   let n = 0;
   const el = document.getElementById('count');
   document.getElementById('inc').addEventListener('click', () => {
     n += 1;
+    el.textContent = n;
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    n = 0;
     el.textContent = n;
   });
 </script>
